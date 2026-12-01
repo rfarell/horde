@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Throughput of horde.wasm against the native engine: a fixed-depth search of
-// the start position with the site's default network (Bastion-4 at weight 100)
+// the start position with the site's default network (Bastion-5 at weight 100)
 // and with the handcrafted evaluation. Both engines visit the same nodes, so nodes per second compares
 // the code generation alone.
 //
@@ -20,7 +20,7 @@ const root = resolve(here, '../..');
 const wasmPath = process.env.HORDE_WASM || resolve(root, 'site/horde.wasm');
 const binary = process.env.HORDE_BIN || resolve(root, 'target/release/horde');
 const depth = Number(process.argv[2] || 11);
-const network = process.env.HORDE_NETWORK || 'engines/networks/bastion-4.nnue';
+const network = process.env.HORDE_NETWORK || 'engines/networks/bastion-5.nnue';
 const weight = Number(process.env.HORDE_WEIGHT || 100);
 const networkLabel = `${network.split('/').pop().replace('.nnue', '')} @${weight}`;
 

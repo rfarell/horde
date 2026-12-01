@@ -19,7 +19,7 @@ function abortError(message = 'The request was abandoned.') {
 
 export class EngineHost {
   // The ?v= queries match index.html; bump them together when these files change.
-  constructor({ wasm = './horde.wasm?v=4', fallback = './horde-nosimd.wasm?v=4', workerUrl = './worker.js?v=4', onStatus = () => {} } = {}) {
+  constructor({ wasm = './horde.wasm?v=5', fallback = './horde-nosimd.wasm?v=5', workerUrl = './worker.js?v=5', onStatus = () => {} } = {}) {
     this.wasmUrl = wasm;
     this.fallbackUrl = fallback;
     this.workerUrl = workerUrl;

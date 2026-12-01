@@ -13,7 +13,7 @@
 //               {id, type:'info', data} (each completed search iteration)
 //               {id, type:'result', data} | {id, type:'error', error}
 
-import { Horde } from './horde.js?v=4';
+import { Horde } from './horde.js?v=5';
 
 let engine = null;
 

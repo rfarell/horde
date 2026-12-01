@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Smoke test for the browser engine: instantiate horde.wasm with the imports
-// worker.js uses, load Bastion-4 at weight 100 and Bastion-3 at weight 50, and
+// worker.js uses, load Bastion-5 at weight 100 and Bastion-3 at weight 50, and
 // compare the state and fixed-depth searches with the native engine. Only the
 // evaluator metadata (file label) may differ; moves, scores, node counts and
 // principal variations must match exactly, since the compiled code is the same.
@@ -8,7 +8,7 @@
 // are searched again in sequence without one, which checks that the tables the
 // browser engine keeps between searches match the native engine's.
 //
-//   node site/test/wasm_smoke.mjs            (depth 7, bastion-4, bastion-3 and hce)
+//   node site/test/wasm_smoke.mjs            (depth 7, bastion-5, bastion-3 and hce)
 //   HORDE_DEPTH=9 node site/test/wasm_smoke.mjs
 //
 // Environment: HORDE_WASM (default site/horde.wasm), HORDE_BIN (default
@@ -27,7 +27,7 @@ const wasmPath = process.env.HORDE_WASM || resolve(root, 'site/horde.wasm');
 const binary = process.env.HORDE_BIN || resolve(root, 'target/release/horde');
 const depth = Number(process.env.HORDE_DEPTH || 7);
 const CONFIGS = [
-  { name: 'bastion-4', network: 'engines/networks/bastion-4.nnue', weight: 100, kind: 'nnue' },
+  { name: 'bastion-5', network: 'engines/networks/bastion-5.nnue', weight: 100, kind: 'nnue' },
   { name: 'bastion-3', network: 'engines/networks/bastion-3.nnue', weight: 50, kind: 'blend' },
   { name: 'hce', network: null, weight: 0, kind: 'handcrafted' }
 ];

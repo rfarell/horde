@@ -2,8 +2,8 @@
 
 The engine compiled to WebAssembly, running in a Web Worker behind the same
 board as `web/`. Everything is static: no server code, no build step at deploy
-time, no third-party scripts. Pick an engine (Bastion-4 by default, or HCE,
-Bastion-1 to 3 and Student-250ms), play either colour, undo, start a new game, import
+time, no third-party scripts. Pick an engine (Bastion-5 by default, or HCE,
+Bastion-1 to 4 and Student-250ms), play either colour, undo, start a new game, import
 and export PGN, review a game, and watch the search report each iteration.
 
 Play it at <https://rfarell.github.io/horde/>. That site is this folder, mirrored
@@ -17,9 +17,9 @@ to the public repository `rfarell/horde` and served by GitHub Pages.
 | `engine.js` | Downloads and compiles `horde.wasm` once, fetches networks, and manages the worker (one per evaluator configuration). |
 | `worker.js` | Runs the engine: `state`, `search` and `import` requests, `info` messages during a search. |
 | `horde.js` | DOM-free binding for `horde.wasm`, shared by the worker and the Node tests. |
-| `horde.wasm` | The engine, built with `simd128` (395 KB). |
+| `horde.wasm` | The engine, built with `simd128` (397 KB). |
 | `horde-nosimd.wasm` | Scalar fallback for browsers without WebAssembly SIMD (Safari before 16.4). `engine.js` picks one at load. |
-| `networks/*.nnue` | The bundled networks, copied from `engines/networks/`: Bastion-4 (1.76 MB) and four of 370 KB. |
+| `networks/*.nnue` | The bundled networks, copied from `engines/networks/`: Bastion-4 and Bastion-5 (1.76 MB each) and four of 370 KB. |
 | `engines.json` | Descriptions and ratings for the picker, copied from `engines/engines.json`. |
 | `_headers` | Cloudflare Pages response headers. |
 | `.nojekyll` | Tells GitHub Pages to serve the folder as is (Jekyll would drop `_headers`). |
@@ -50,7 +50,7 @@ node site/test/wasm_bench.mjs 11     # throughput at depth 11
 ```
 
 The smoke test instantiates `horde.wasm` with the worker's imports, loads
-Bastion-4 at weight 100, Bastion-3 at weight 50 and the handcrafted
+Bastion-5 at weight 100, Bastion-3 at weight 50 and the handcrafted
 evaluation, and for two positions compares the `state` document with `horde
 inspect` and every iteration of a depth-7 search from a new game (best move,
 score, node count, principal variation) with `go depth 7` over UCI after
@@ -167,3 +167,9 @@ with `+simd128` 0.77–0.91 Mnps against native 1.75–2.23 Mnps (41–44%); the
 scalar fallback 0.35–0.37 Mnps. The handcrafted evaluation runs at 53–70% of
 native. Bastion-4 is eight times as wide as Bastion-3, so the first visit now
 downloads 1.76 MB for it and about 395 KB for the module.
+
+November 2026, Bastion-5 at weight 100 (the same architecture and size as
+Bastion-4): depth 12 from the start position in 141,156 nodes, wasm 1.02 Mnps
+against native 2.39 Mnps (43%), level with Bastion-4's 1.03 Mnps in the same
+build. The first visit downloads 1.76 MB for Bastion-5 and about 397 KB for the
+module.
