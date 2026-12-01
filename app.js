@@ -598,9 +598,10 @@ async function loadCatalogue() {
     for (const [name, entry] of Object.entries(catalogue.engines || {})) {
       if (!ENGINES[name]) continue;
       ENGINES[name].description = entry.description;
-      ENGINES[name].rating = entry.rating;
+      // Estimated ratings (not from the round robin) carry an approximately-equal sign.
+      ENGINES[name].rating = entry.rating ? `${entry.rating_estimate ? '\u2248' : ''}${entry.rating}` : null;
       const option = $('engine-select').querySelector(`option[value="${name}"]`);
-      if (option) { option.textContent = `${ENGINES[name].label}${entry.rating ? ` · ${entry.rating}` : ''}`; option.title = entry.description || ''; }
+      if (option) { option.textContent = `${ENGINES[name].label}${ENGINES[name].rating ? ` · ${ENGINES[name].rating}` : ''}`; option.title = entry.description || ''; }
     }
     $('engine-select').title = catalogue.rating_source ? `Ratings: ${catalogue.rating_source}` : '';
     renderControls();

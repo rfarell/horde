@@ -1,7 +1,7 @@
 {
   "schema": "horde-engines-v1",
   "default": "bastion-5",
-  "rating_source": "18-engine round robin, 2026-09-13: 512 games per pair at 250 ms/move, BayesElo with bastion-1 = 2000, all with the classic search; today's search plays every engine stronger",
+  "rating_source": "every engine with the same search, BayesElo scale with bastion-1 = 2000. HCE to Student-250ms: 18-engine round robin, 2026-09-13, 512 games per pair at 250 ms/move, classic search. Bastion-4 and Bastion-5 (marked \u2248) are estimates from direct matches: Bastion-4 +99 over Bastion-3 with the classic search on both sides, Bastion-5 +77 over Bastion-4 with the B6 search on both sides, assuming the search leaves the gaps between engines unchanged. Every engine here plays with the B6 search, which adds roughly +220 over the classic search for Bastion-4",
   "engines": {
     "hce": {
       "description": "Hand-coded evaluation (engine v067) with alpha-beta search; the generation-0 teacher",
@@ -37,16 +37,20 @@
       "rating": 2127
     },
     "bastion-4": {
-      "description": "1024 wide, purely neural, fit on 225.4M positions mostly labeled at 250 ms/search; with the four-rule search, +187 Elo over Bastion-3 with the classic search and +75 over Fairy-Stockfish at 250 ms/move, and the October 2026 search adds about +110 more. Not in the round robin",
+      "description": "1024 wide, purely neural, fit on 225.4M positions mostly labeled at 250 ms/search; with the four-rule search, +187 Elo over Bastion-3 with the classic search and +75 over Fairy-Stockfish at 250 ms/move, and the October 2026 search adds about +110 more. Not in the round robin; rated from its +99.1 (+91.4 to +107.3) over Bastion-3 with the classic search on both sides",
       "network": "networks/bastion-4.nnue",
       "sha256": "068302a82b9805c8578c6d34999a218947b7239a36d0c1086b5a0ee6513d932e",
-      "nnue_weight": 100
+      "nnue_weight": 100,
+      "rating": 2220,
+      "rating_estimate": true
     },
     "bastion-5": {
-      "description": "1024 wide, purely neural, a distilled student: fit for 10 epochs on 130M positions of the 2026 corpus (self-play and the Bastion-4 corpus relabelled by a 4096-wide teacher) with the static evaluations of a 6M-parameter transformer as labels; +77 Elo (+73 to +82) over Bastion-4 with the same B6 search at 250 ms/move, 8,192 games. Not in the round robin",
+      "description": "1024 wide, purely neural, a distilled student: fit for 10 epochs on 130M positions of the 2026 corpus (self-play and the Bastion-4 corpus relabelled by a 4096-wide teacher) with the static evaluations of a 6M-parameter transformer as labels; +77 Elo (+73 to +82) over Bastion-4 with the same B6 search at 250 ms/move, 8,192 games. Not in the round robin; rated from that match and Bastion-4's estimate",
       "network": "networks/bastion-5.nnue",
       "sha256": "899c4d227c5925b28e1266f7510944b512f798aca8a2779da192ec5739f41221",
-      "nnue_weight": 100
+      "nnue_weight": 100,
+      "rating": 2300,
+      "rating_estimate": true
     }
   }
 }
